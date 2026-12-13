@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://state-plaza-hotel-proposal.vercel.app/sitemap.xml
