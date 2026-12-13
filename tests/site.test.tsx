@@ -55,3 +55,17 @@ describe('visitor journeys', () => {
     expect(screen.getByRole('link', { name: /get directions/i }).getAttribute('href')).toBe(DIRECTIONS.driving);
   });
 });
+
+describe('in-page navigation', () => {
+  it('keeps the visit route when the skip link is used', () => {
+    window.location.hash = '#/visit';
+    const scrollIntoView = vi.fn();
+    Element.prototype.scrollIntoView = scrollIntoView;
+    vi.stubGlobal('matchMedia', vi.fn(() => ({ matches: false })));
+    render(<App />);
+    fireEvent.click(screen.getByRole('link', { name: 'Skip to content' }));
+    expect(window.location.hash).toBe('#/visit');
+    expect(scrollIntoView).toHaveBeenCalled();
+    expect(document.activeElement?.id).toBe('main-content');
+  });
+});

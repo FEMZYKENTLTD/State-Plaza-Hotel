@@ -4,11 +4,11 @@ A proposed digital experience by KERIFEM DIGITAL VENTURES. This is not the hotel
 
 ## Run locally
 
-Requires Node.js 20.19+ or 22+. Run `npm ci`, `npm run dev`, `npm run lint`, `npm run test`, and `npm run build`. Preview the production build with `npm run preview`.
+Requires Node.js 22.12+ (or 24+); the test runner does not support Node.js 20. Run `npm ci`, `npm run dev`, `npm run lint`, `npm run test`, and `npm run build`. Preview the production build with `npm run preview`.
 
 ## Deploy
 
-The included GitHub Actions workflow builds and deploys to GitHub Pages from the current project branch when Pages is configured to use GitHub Actions. `base: './'` supports project subpaths. For Netlify, import the repository; `netlify.toml` specifies build and publish settings. Update `public/sitemap.xml` and `public/robots.txt` to the actual deployment URL if different. The current production URL is https://state-plaza-hotel-proposal.vercel.app/. Hash-based navigation works without server rewrite rules.
+The included GitHub Actions workflow tests, builds and deploys to GitHub Pages from the current project branch when Pages is configured to use GitHub Actions. At the last check, Pages was configured to deploy from the main branch instead, so the workflow deploy job failed; a repository administrator must change the Pages source to GitHub Actions to use it. `base: './'` supports project subpaths. For Netlify, import the repository; `netlify.toml` specifies build and publish settings. Update `public/sitemap.xml` and `public/robots.txt` to the actual deployment URL if different. The current production URL is https://state-plaza-hotel-proposal.vercel.app/. Hash-based navigation works without server rewrite rules.
 
 ## Source record and limitations
 
@@ -16,4 +16,4 @@ The sole factual source is the [assigned Google Maps listing](https://maps.app.g
 
 ## Wayfinding and QA
 
-Directions use Google Maps URLs with the listing’s verified street address and the selected travel mode; no origin or location is collected by this site. The visit page lets guests choose driving, transit or walking, and the separate listing link opens the original hotel listing. `npm run test` exercises route selection, menu controls, contact destinations and navigation in a DOM environment. Photographs are loaded from the assigned listing, with an ornamental fallback if they cannot load. They remain third-party material; obtain rights before commercial publication. Browser, accessibility and external-service behavior should also be checked on real devices before launch.
+Directions use Google Maps URLs with the listing’s verified street address and the selected travel mode; no origin or location is collected by this site. The visit page lets guests choose driving, transit or walking, and the separate listing link opens the original hotel listing. `npm run test` exercises route selection, menu controls, contact destinations and navigation in a DOM environment. Photographs are loaded from the assigned listing, with an ornamental fallback if they cannot load. They remain third-party material; obtain rights before commercial publication. Chromium checks covered all four routes and direction choices at widths 320, 375, 768, 801 and 1440 pixels. External listing photographs could not be fetched in the sandbox browser, so the image fallback was exercised instead. Check photographs, accessibility, and external-service behavior on real devices before launch.
